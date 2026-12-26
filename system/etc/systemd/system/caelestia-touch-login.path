@@ -1,0 +1,15 @@
+[Unit]
+Description=Restore Touch Bar selection when the desktop is ready
+# Watch the mounted tmpfs, never the directory hidden under it at login.
+DefaultDependencies=no
+BindsTo=user-runtime-dir@@UID@.service
+After=user-runtime-dir@@UID@.service
+Before=user@@UID@.service shutdown.target
+Conflicts=shutdown.target
+
+[Path]
+PathChanged=/run/user/@UID@/caelestia-touch-login
+Unit=caelestia-touch-login.service
+
+[Install]
+WantedBy=user@@UID@.service

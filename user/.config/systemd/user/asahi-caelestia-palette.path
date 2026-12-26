@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch the active Caelestia palette
+
+[Path]
+PathChanged=%h/.local/state/asahi-caelestia/current-desktop/state/caelestia/scheme.json
+PathChanged=%h/.local/state/asahi-caelestia/current-desktop/config/caelestia/shell.json
+
+[Install]
+WantedBy=default.target

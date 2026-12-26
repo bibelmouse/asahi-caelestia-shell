@@ -1,0 +1,21 @@
+pkgname=ttf-rubik-vf
+pkgver=2.3
+pkgrel=1
+pkgdesc='Rubik variable fonts used by Caelestia'
+arch=('any')
+url='https://github.com/googlefonts/rubik'
+license=('OFL-1.1')
+_font_commit=97b86ff6f36da243cc5de16185f9e82eebec2970
+_source="https://raw.githubusercontent.com/google/fonts/${_font_commit}/ofl/rubik"
+source=("Rubik-Variable.ttf::${_source}/Rubik%5Bwght%5D.ttf"
+        "Rubik-Italic-Variable.ttf::${_source}/Rubik-Italic%5Bwght%5D.ttf"
+        "Rubik-OFL.txt::${_source}/OFL.txt")
+sha256sums=('1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88'
+            '08c6c4018a5ada8b517407b46897e46cf6ebb106853fbd3e89addb51d3b59c62'
+            '472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb')
+
+package() {
+    install -Dm644 -t "$pkgdir/usr/share/fonts/TTF" \
+        "$srcdir/Rubik-Variable.ttf" "$srcdir/Rubik-Italic-Variable.ttf"
+    install -Dm644 "$srcdir/Rubik-OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+}

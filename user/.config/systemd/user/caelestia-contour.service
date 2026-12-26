@@ -1,0 +1,17 @@
+[Unit]
+Description=Caelestia Contour for Asahi J293 speakers
+After=pipewire.service wireplumber.service
+PartOf=wireplumber.service
+ConditionPathExists=/proc/asound/AppleJ293
+
+[Service]
+Type=exec
+ExecStartPre=/usr/bin/python %h/.local/share/caelestia-audio/compare-j293.py --check before
+ExecStart=/usr/bin/pipewire -c %h/.local/share/caelestia-audio/j293-contour.conf
+ExecStartPost=/usr/bin/python %h/.local/share/caelestia-audio/compare-j293.py --check after
+TimeoutStartSec=20
+TimeoutStopSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

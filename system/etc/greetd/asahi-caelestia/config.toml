@@ -1,0 +1,10 @@
+[terminal]
+vt = 7
+switch = true
+
+[general]
+source_profile = false
+
+[default_session]
+command = "/usr/local/lib/asahi-caelestia/scripts/deploy/graphical-handoff.sh greeter"
+user = "greeter"

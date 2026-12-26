@@ -1,0 +1,34 @@
+[Unit]
+Description=Caelestia Touch J293 hardware service
+Conflicts=tiny-dfr.service
+After=tiny-dfr.service systemd-logind.service dev-tiny_dfr_display.device dev-tiny_dfr_backlight.device
+BindsTo=dev-tiny_dfr_display.device dev-tiny_dfr_backlight.device
+OnFailure=tiny-dfr.service
+StartLimitIntervalSec=45
+StartLimitBurst=2
+
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/caelestia-touch/caelestia-bar
+RuntimeDirectory=caelestia-bar
+RuntimeDirectoryMode=0755
+TimeoutStopSec=2
+UMask=0022
+Restart=on-failure
+RestartMode=direct
+RestartSec=1
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+PrivateTmp=yes
+DevicePolicy=closed
+DeviceAllow=/dev/dri/by-path/platform-228200000.display-pipe-card rw
+DeviceAllow=/dev/input/by-path/platform-235100000.spi-cs-0-event r
+DeviceAllow=/dev/input/by-path/platform-23510c000.spi-cs-0-event-kbd r
+DeviceAllow=/dev/input/by-path/platform-macsmc-input-event r
+CapabilityBoundingSet=CAP_CHOWN

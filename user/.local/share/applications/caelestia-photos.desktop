@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Caelestia Media
+Name[ru]=Caelestia Медиа
+GenericName=Photo and Video Viewer
+GenericName[ru]=Просмотр фотографий и видео
+Comment=View images, play videos and browse your queue
+Comment[ru]=Просматривайте фотографии, видео и очередь файлов
+Exec=/usr/bin/python "@PROFILE@/config/caelestia/desktop-language.py" run "@HOME@/.local/lib/caelestia-media/caelestia-photos" %F
+Icon=caelestia-media
+Terminal=false
+StartupWMClass=caelestia-photos
+Categories=AudioVideo;Player;
+MimeType=image/avif;image/bmp;image/gif;image/jpeg;image/png;image/tiff;image/webp;video/mp4;video/webm;video/x-matroska;video/quicktime;video/x-msvideo;video/mpeg;video/x-m4v;video/mp2t;video/ogg;video/x-ms-wmv;video/x-flv;video/3gpp;audio/mpeg;audio/ogg;audio/mp4;audio/flac;audio/x-wav;audio/x-matroska;audio/aac;audio/x-ms-wma;audio/x-aiff;
+Keywords=Photos;Gallery;Images;Video;Movie;Player;Audio;
+Keywords[ru]=Фото;Галерея;Снимки;Изображения;Видео;Плеер;Музыка;

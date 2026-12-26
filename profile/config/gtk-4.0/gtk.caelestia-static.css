@@ -1,0 +1,57 @@
+@define-color accent_color #F7B6BB;
+@define-color accent_fg_color #603338;
+@define-color accent_bg_color #F7B6BB;
+@define-color window_bg_color #130C0D;
+@define-color window_fg_color #F8E0E1;
+@define-color headerbar_bg_color #130C0D;
+@define-color headerbar_fg_color #F8E0E1;
+@define-color popover_bg_color #130C0D;
+@define-color popover_fg_color #F8E0E1;
+@define-color view_bg_color #130C0D;
+@define-color view_fg_color #F8E0E1;
+@define-color card_bg_color #130C0D;
+@define-color card_fg_color #F8E0E1;
+@define-color sidebar_bg_color @window_bg_color;
+@define-color sidebar_fg_color @window_fg_color;
+@define-color sidebar_border_color @window_bg_color;
+@define-color sidebar_backdrop_color @window_bg_color;
+@define-color theme_selected_bg_color alpha(@accent_color, 0.15);
+@define-color theme_selected_fg_color @accent_color;
+
+@import "thunar.css";
+
+@define-color asahi_caption_maximize #F7B6BB;
+@define-color asahi_caption_close #FA746F;
+@define-color asahi_caption_inactive #BBA6A7;
+headerbar .titlebutton {
+    min-width: 22px;
+    min-height: 22px;
+    margin: 0 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 100px;
+    box-shadow: none;
+    background-image: none;
+    background-color: alpha(currentColor, 0.13);
+}
+
+headerbar .titlebutton.maximize {
+    color: @asahi_caption_maximize;
+}
+
+headerbar .titlebutton.close {
+    color: @asahi_caption_close;
+}
+
+headerbar .titlebutton:hover {
+    background-color: alpha(currentColor, 0.24);
+}
+
+headerbar .titlebutton:active {
+    background-color: alpha(currentColor, 0.36);
+}
+
+headerbar .titlebutton:backdrop {
+    color: @asahi_caption_inactive;
+    background-color: alpha(currentColor, 0.08);
+}

@@ -1,0 +1,9 @@
+*.pkg.tar.*
+*.log
+*.o
+*.so
+__pycache__/
+.env
+out/
+/src/
+/pkg/

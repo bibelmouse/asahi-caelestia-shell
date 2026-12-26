@@ -1,0 +1,8 @@
+{
+    "chromiumWayland": true,
+    "gtkWayland": true,
+    "mode": "macos",
+    "percent": 110,
+    "qtWayland": true,
+    "smooth": true
+}

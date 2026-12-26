@@ -1,0 +1,10 @@
+{
+    "autoSleep": true,
+    "idleLock": false,
+    "lidSeconds": 40,
+    "lidSleep": true,
+    "lockSeconds": 90,
+    "screenOff": true,
+    "screenSeconds": 120,
+    "sleepSeconds": 300
+}

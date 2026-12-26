@@ -1,0 +1,9 @@
+[Unit]
+Description=Connect the session compositor when the Touch Bar is handed over
+
+[Path]
+PathExists=/run/caelestia-bar/panel
+Unit=caelestia-touch-render.service
+
+[Install]
+WantedBy=default.target

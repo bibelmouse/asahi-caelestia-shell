@@ -1,0 +1,12 @@
+{
+  "theme": {
+    "enableTerm": false,
+    "enableGtk": false,
+    "enableDiscord": false,
+    "enableSpicetify": false,
+    "enablePandora": false,
+    "enableWarp": false,
+    "enableChromium": false,
+    "postHook": "exec /usr/bin/python \"$XDG_CONFIG_HOME/caelestia/gtk-theme.py\""
+  }
+}

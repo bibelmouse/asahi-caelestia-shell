@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish Caelestia colours for the login and lock screens
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/python %h/.local/share/asahi-caelestia/session-palette.py
+
+[Install]
+WantedBy=default.target

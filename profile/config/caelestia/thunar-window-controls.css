@@ -1,0 +1,37 @@
+
+.thunar headerbar .titlebutton {
+    min-width: 22px;
+    min-height: 22px;
+    margin: 0 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 100px;
+    box-shadow: none;
+    background-image: none;
+    background-color: alpha(currentColor, 0.13);
+}
+
+.thunar headerbar .titlebutton.minimize {
+    color: @asahi_caption_minimize;
+}
+
+.thunar headerbar .titlebutton.maximize {
+    color: @asahi_caption_maximize;
+}
+
+.thunar headerbar .titlebutton.close {
+    color: @asahi_caption_close;
+}
+
+.thunar headerbar .titlebutton:hover {
+    background-color: alpha(currentColor, 0.24);
+}
+
+.thunar headerbar .titlebutton:active {
+    background-color: alpha(currentColor, 0.36);
+}
+
+.thunar headerbar .titlebutton:backdrop {
+    color: @asahi_caption_inactive;
+    background-color: alpha(currentColor, 0.08);
+}

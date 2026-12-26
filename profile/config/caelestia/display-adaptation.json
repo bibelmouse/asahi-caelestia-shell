@@ -1,0 +1,8 @@
+{
+    "automatic": true,
+    "end": "07:00",
+    "nightShift": true,
+    "scheduled": true,
+    "start": "22:00",
+    "warmth": 0.35435267857142855
+}

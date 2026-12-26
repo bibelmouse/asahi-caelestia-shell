@@ -1,0 +1,27 @@
+pkgname=libcava
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Native CAVA shared library for the Caelestia visualizer'
+arch=('aarch64')
+url='https://github.com/LukashonakV/cava'
+license=('MIT')
+depends=('alsa-lib' 'fftw' 'glibc' 'iniparser' 'libpipewire' 'libpulse' 'ncurses')
+makedepends=('meson' 'ninja')
+source=("${pkgname}-${pkgver}.tar.gz::https://codeload.github.com/LukashonakV/cava/tar.gz/refs/tags/${pkgver}")
+sha256sums=('437df0a29e52e555357a06238f4c5cbe6d51b5dd4225700cb7adbb19d8bb9474')
+
+build() {
+    meson setup --prefix=/usr --libdir=lib --buildtype=release \
+        -Dbuild_target=lib -Dcava_font=false \
+        -Dinput_alsa=enabled -Dinput_pipewire=enabled -Dinput_pulse=enabled \
+        -Dinput_portaudio=disabled -Dinput_sndio=disabled -Dinput_oss=disabled \
+        -Dinput_jack=disabled -Doutput_sdl=disabled -Doutput_sdl_glsl=disabled \
+        -Doutput_ncurses=enabled \
+        "$srcdir/build" "$srcdir/cava-$pkgver"
+    meson compile -C "$srcdir/build"
+}
+
+package() {
+    meson install --destdir "$pkgdir" -C "$srcdir/build"
+    install -Dm644 "$srcdir/cava-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

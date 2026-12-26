@@ -1,0 +1,9 @@
+[Unit]
+Description=Resume Caelestia Touch for the local session
+ConditionPathIsSocket=/run/user/@UID@/caelestia-touch-shell
+After=systemd-logind.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/caelestia-touch/switch resume
+TimeoutStartSec=35s

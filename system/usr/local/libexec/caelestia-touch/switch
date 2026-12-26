@@ -1,0 +1,99 @@
+#!/usr/bin/python -I
+"""Privileged controller. No user paths, commands or configuration are evaluated."""
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+BASIC = "tiny-dfr"
+TOUCH = "caelestia-bar"
+STATE = Path("/var/lib/caelestia-touch")
+CHOICE = STATE / "preferred"
+FLAG = Path("/run/caelestia-touch-switching")
+READY = Path("/run/caelestia-bar/ready")
+
+
+def ctl(*args):
+    try:
+        return subprocess.run(["/usr/bin/systemctl", *args], timeout=6, check=False,
+                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL).returncode == 0
+    except (OSError,subprocess.TimeoutExpired):
+        return False
+
+
+def active(name):
+    return ctl("is-active", "--quiet", name + ".service")
+
+
+def healthy(name):
+    if not active(name) or active(TOUCH if name == BASIC else BASIC):
+        return False
+    if name == BASIC:
+        return True
+    return READY.is_file() and READY.read_bytes() == b"1"
+
+
+def activate(name):
+    other = TOUCH if name == BASIC else BASIC
+    stopped = ctl("stop", other + ".service")
+    if not stopped or active(other):
+        # Conflicts= and ordering still serialize a rescue start after a timed-out stop.
+        if name == BASIC: ctl("--no-block","start","tiny-dfr.service")
+        return False
+    ctl("reset-failed", name + ".service")
+    if not ctl("start", name + ".service"):
+        return False
+    for _ in range(45):
+        if healthy(name):
+            time.sleep(.65)
+            return healthy(name)
+        time.sleep(.2)
+    return False
+
+
+def choose(target):
+    previous = TOUCH if healthy(TOUCH) else BASIC
+    FLAG.write_text(str(os.getpid()))
+    FLAG.chmod(0o644)
+    committed = False
+    try:
+        if not healthy(target) and not activate(target):
+            raise RuntimeError("Could not verify " + target)
+        tmp = STATE / "preferred.new"
+        with tmp.open("w") as f:
+            f.write(target + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        tmp.replace(CHOICE)
+        committed = True
+    finally:
+        try:
+            if not committed and not activate(previous):
+                activate(BASIC)
+        finally:
+            FLAG.unlink(missing_ok=True)
+
+
+def main():
+    if os.getuid() != 0 or len(sys.argv) != 2 or sys.argv[1] not in (TOUCH, BASIC, "resume"):
+        return 2
+    os.chdir("/")
+    os.environ.clear()
+    os.environ.update(PATH="/usr/bin", LANG="C.UTF-8")
+    if b"apple,j293\0" not in Path("/proc/device-tree/compatible").read_bytes():
+        return 3
+    with (STATE / "switch.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        target = sys.argv[1]
+        if target == "resume":
+            if not CHOICE.exists() or CHOICE.read_text().strip() != TOUCH:
+                return 0
+            target = TOUCH
+        choose(target)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

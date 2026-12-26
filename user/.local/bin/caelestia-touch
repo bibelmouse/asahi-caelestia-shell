@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+export CAELESTIA_PROFILE="$HOME/.local/state/asahi-caelestia/current-desktop"
+exec "$HOME/.local/lib/caelestia-touch/caelestia-touch" "$@"

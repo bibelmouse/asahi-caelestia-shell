@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = avd-fw
+
+[Action]
+Description = Check the J293 AVD firmware override against the new package
+When = PostTransaction
+Exec = /usr/bin/python -I /usr/local/lib/asahi-caelestia/avd-package.py

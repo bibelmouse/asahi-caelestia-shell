@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch the Caelestia wallpaper and profile picture
+
+[Path]
+PathChanged=%h/.face
+PathChanged=%h/.local/state/asahi-caelestia/current-desktop/state/caelestia/wallpaper/path.txt
+
+[Install]
+WantedBy=default.target

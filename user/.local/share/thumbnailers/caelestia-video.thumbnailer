@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=/usr/bin/ffmpeg
+Exec=/usr/bin/python @HOME@/.local/lib/caelestia-media/video-thumbnail %i %s %o
+MimeType=video/mp4;video/quicktime;video/x-matroska;video/webm;video/x-msvideo;video/x-m4v;video/mpeg;video/mp2t;video/ogg;video/x-ms-wmv;video/x-flv;video/x-ms-asf;

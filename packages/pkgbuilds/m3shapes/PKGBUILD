@@ -1,0 +1,28 @@
+pkgname=m3shapes
+pkgver=1.0.0.r20260828.32ad9ce
+pkgrel=1
+pkgdesc='Qt6 QML module for Material 3 Expressive shapes'
+arch=('aarch64')
+url='https://github.com/soramanew/m3shapes'
+license=('Apache-2.0')
+depends=('gcc-libs' 'glibc' 'qt6-base' 'qt6-declarative')
+makedepends=('clang' 'cmake' 'ninja' 'qt6-shadertools')
+_commit=32ad9ce328bb77ed349b40a3be10ee9ea610b8ab
+source=("${pkgname}-${_commit}.tar.gz::https://codeload.github.com/soramanew/m3shapes/tar.gz/${_commit}")
+sha256sums=('484e4ee71efe12f0b486532c4352b361b3fcda70ec3b260483d7cd6ef9f3778f')
+
+build() {
+    cmake -S "$srcdir/$pkgname-$_commit" -B "$srcdir/build" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_CXX_COMPILER=clang++ \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        '-DCMAKE_INSTALL_RPATH=$ORIGIN' \
+        -DINSTALL_QMLDIR=lib/qt6/qml \
+        -DM3SHAPES_BUILD_EXAMPLES=OFF
+    cmake --build "$srcdir/build"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+    install -Dm644 "$srcdir/$pkgname-$_commit/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

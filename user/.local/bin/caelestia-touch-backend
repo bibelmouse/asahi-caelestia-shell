@@ -1,0 +1,25 @@
+#!/usr/bin/bash
+set -eu
+export PATH=/usr/bin
+ctl=/usr/local/libexec/caelestia-touch/switch
+case "${1:-}" in
+ status)
+    install=missing
+    [[ -x "$ctl" ]] && install=installed
+    chosen=unavailable
+    owner=$(cat /run/caelestia-touch-switching 2>/dev/null || :)
+    if [[ $owner =~ ^[0-9]+$ && -d /proc/$owner ]]; then
+        chosen=switching
+    elif systemctl is-active --quiet tiny-dfr.service; then
+        chosen=tiny-dfr
+    elif systemctl is-active --quiet caelestia-bar.service && [[ -f /run/caelestia-bar/ready ]]; then
+        chosen=caelestia-bar
+    fi
+    echo "$chosen $install"
+    ;;
+ tiny-dfr|caelestia-bar)
+    [[ -x $ctl ]]
+    exec pkexec "$ctl" "$1"
+    ;;
+ *) exit 2 ;;
+esac

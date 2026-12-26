@@ -1,0 +1,9 @@
+[Unit]
+Description=Lock Asahi Caelestia before suspend
+PartOf=asahi-caelestia-shell.service
+After=asahi-caelestia-shell.service
+
+[Service]
+ExecStart=%h/.local/share/asahi-caelestia/start-hypridle.sh
+Restart=on-failure
+RestartSec=2

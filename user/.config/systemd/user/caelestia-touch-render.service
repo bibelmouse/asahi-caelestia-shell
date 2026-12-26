@@ -1,0 +1,15 @@
+[Unit]
+Description=Caelestia Touch session compositor
+ConditionPathIsSocket=/run/caelestia-bar/panel
+StartLimitIntervalSec=10
+StartLimitBurst=8
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/caelestia-touch --runtime
+# The path unit starts the next instance when a new listener appears.
+# Wait for systemd to finish removing the previous RuntimeDirectory.
+ExecStopPost=/usr/bin/sleep 0.6
+Restart=no
+NoNewPrivileges=yes
+UMask=0077

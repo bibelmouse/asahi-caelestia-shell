@@ -1,0 +1,37 @@
+pkgname=caelestia-shell
+pkgver=2.5.0
+pkgrel=1
+pkgdesc='Caelestia desktop shell and native Quickshell QML modules'
+arch=('aarch64')
+url='https://github.com/caelestia-dots/shell'
+license=('GPL-3.0-only')
+depends=('aubio' 'gcc-libs' 'glibc' 'libcava' 'libpipewire' 'libqalculate' 'lm_sensors'
+         'm3shapes' 'qt6-base' 'qt6-declarative' 'quickshell')
+makedepends=('clang' 'cmake' 'ninja' 'qt6-shadertools')
+optdepends=('caelestia-cli: dynamic palette and shell control')
+_commit=d999d4878ee4cec134168e60d913714566a8cfa6
+source=("${pkgname}-${pkgver}.tar.gz::https://codeload.github.com/caelestia-dots/shell/tar.gz/${_commit}")
+sha256sums=('43ec516c5e6aafaeb634e32a762c9806a57ad1d6b6d467a1727ed16dd43a0fee')
+
+prepare() {
+    local module="$srcdir/shell-$_commit/plugin/src/Caelestia/I18n"
+    mkdir -p "$module/trs"
+    cp "$startdir/en_US.po" "$startdir/ru_RU.po" "$module/trs/"
+    sed -i '/# All .po files should go here/c\    trs/en_US.po\n    trs/ru_RU.po' "$module/CMakeLists.txt"
+}
+
+build() {
+    cmake -S "$srcdir/shell-$_commit" -B "$srcdir/build" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_CXX_COMPILER=clang++ \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DINSTALL_QSCONFDIR=/etc/xdg/quickshell/caelestia \
+        -DDISTRIBUTOR='Asahi Caelestia M1' \
+        -DVERSION="$pkgver" -DGIT_REVISION="$_commit"
+    cmake --build "$srcdir/build"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

@@ -1,0 +1,144 @@
+{
+  "appearance": {
+    "transparency": {
+      "enabled": true
+    }
+  },
+  "background": {
+    "wallpaperEnabled": true
+  },
+  "bar": {
+    "activeWindow": {
+      "compact": true,
+      "inverted": true
+    },
+    "clock": {
+      "background": false,
+      "showDate": true,
+      "showSeconds": false
+    },
+    "dragThreshold": 20,
+    "persistent": true,
+    "popouts": {
+      "tray": true
+    },
+    "showOnHover": true,
+    "statusIcons": [
+      {
+        "enabled": true,
+        "id": "lockStatus"
+      },
+      {
+        "enabled": false,
+        "id": "audio"
+      },
+      {
+        "enabled": false,
+        "id": "microphone"
+      },
+      {
+        "enabled": true,
+        "id": "kbLayout"
+      },
+      {
+        "enabled": true,
+        "id": "network"
+      },
+      {
+        "enabled": true,
+        "id": "bluetooth"
+      },
+      {
+        "enabled": true,
+        "id": "battery"
+      }
+    ],
+    "tray": {
+      "background": false,
+      "compact": false,
+      "recolour": false
+    }
+  },
+  "dashboard": {
+    "mediaUpdateInterval": 500,
+    "performance": {
+      "showBattery": true,
+      "showCpu": false
+    },
+    "showWeather": true
+  },
+  "general": {
+    "apps": {
+      "explorer": ["thunar"],
+      "audio": ["qs", "-c", "caelestia", "ipc", "call", "nexus", "open"],
+      "playback": [
+        "@HOME@/.local/lib/caelestia-media/caelestia-photos"
+      ],
+      "terminal": [
+        "kitty"
+      ]
+    },
+    "idle": {
+      "inhibitWhenAudio": true,
+      "inhibitWhenCharging": false,
+      "lockBeforeSleep": false,
+      "timeouts": []
+    },
+    "language": "en_US"
+  },
+  "launcher": {
+    "favouriteApps": [
+      "kitty"
+    ],
+    "hiddenApps": [
+      "footclient",
+      "foot-server",
+      "foot",
+      "cmake-gui",
+      "org.gnome.FileRoller",
+      "qv4l2",
+      "qvidcap",
+      "thunar-settings",
+      "thunar-bulk-rename"
+    ],
+    "showOnHover": false,
+    "useFuzzy": {
+      "apps": false
+    }
+  },
+  "services": {
+    "dataUnits": "Decimal",
+    "gpuType": "Auto"
+  },
+  "utilities": {
+    "cards": {
+      "recorder": true
+    },
+    "quickToggles": [
+      {
+        "enabled": true,
+        "id": "wifi"
+      },
+      {
+        "enabled": true,
+        "id": "bluetooth"
+      },
+      {
+        "enabled": true,
+        "id": "mic"
+      },
+      {
+        "enabled": true,
+        "id": "settings"
+      },
+      {
+        "enabled": true,
+        "id": "dnd"
+      },
+      {
+        "enabled": false,
+        "id": "vpn"
+      }
+    ]
+  }
+}

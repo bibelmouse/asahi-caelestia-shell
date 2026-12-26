@@ -1,0 +1,30 @@
+pkgname=quickshell
+pkgver=0.3.2
+pkgrel=1.1
+pkgdesc='QtQuick desktop shell toolkit rebuilt for the installed ARM64 Qt'
+arch=('aarch64')
+url='https://git.outfoxxed.me/outfoxxed/quickshell'
+license=('LGPL-3.0-only')
+depends=('cpptrace' 'glibc' 'hicolor-icon-theme' 'jemalloc' 'libdrm' 'libgcc' 'libglvnd'
+         'libpipewire' 'libstdc++' 'libxcb' 'mesa' 'pam' 'polkit'
+         'qt6-base=6.12.1' 'qt6-declarative=6.12.1' 'qt6-svg' 'qt6-wayland=6.12.1' 'wayland')
+makedepends=('cli11' 'clang' 'cmake' 'ninja' 'qt6-shadertools' 'spirv-tools' 'vulkan-headers' 'wayland-protocols')
+_commit=4f508be500dea6e5732cc3d50382a0048b17e7b1
+source=("${pkgname}-${pkgver}.tar.gz::https://codeload.github.com/quickshell-mirror/quickshell/tar.gz/${_commit}")
+sha256sums=('6806c64680b8058918f3c79d9af0603e99004601bc49bd1828029335673774c6')
+
+build() {
+    # Keep Clang's PCH flags consistent with the threaded Polkit target.
+    export CXXFLAGS="$CXXFLAGS -pthread"
+    cmake -S "$srcdir/quickshell-$_commit" -B "$srcdir/build" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DINSTALL_QML_PREFIX=lib/qt6/qml \
+        -DDISTRIBUTOR='Asahi Caelestia M1'
+    cmake --build "$srcdir/build"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}

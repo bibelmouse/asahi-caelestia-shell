@@ -1,0 +1,17 @@
+return {
+    audioSettings = "/usr/bin/qs -c caelestia ipc call defaultApps launch audio",
+    terminal = "/usr/bin/qs -c caelestia ipc call defaultApps launch terminal || /usr/bin/kitty",
+    kbTerminal = { "SUPER + T", "SUPER + Return" },
+    browser = "/usr/bin/qs -c caelestia ipc call defaultApps launch browser || /usr/bin/xdg-open https://asahilinux.org/",
+    editor = "/usr/bin/qs -c caelestia ipc call defaultApps launch editor || /usr/bin/kitty /usr/bin/nano",
+    fileExplorer = "/usr/bin/qs -c caelestia ipc call defaultApps launch explorer || /usr/bin/thunar",
+    workspaceSwipeFingers = 3,
+    gestureFingers = 4,
+    gestureFingersMore = 5,
+    sleepGestureCmd = "true",
+    cursorTheme = "Adwaita",
+    blurSize = 6,
+    windowGapsOut = 5,
+    singleWindowGapsOut = 12,
+    windowRounding = 20,
+}

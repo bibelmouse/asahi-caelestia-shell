@@ -1,0 +1,20 @@
+#!/usr/bin/python
+import os
+from pathlib import Path
+import sys
+
+if len(sys.argv) > 1 and sys.argv[1] in ("screenshot", "record"):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from screen_capture import main as capture
+
+    raise SystemExit(capture(sys.argv[1], sys.argv[2:]))
+
+from caelestia import main
+from caelestia.utils import scheme
+
+config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+catalog = config / "caelestia" / "schemes"
+if catalog.is_dir():
+    scheme.scheme_data_dir = catalog
+
+raise SystemExit(main())

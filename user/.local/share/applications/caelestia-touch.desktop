@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Caelestia Touch
+Comment=Configure Touch Bar profiles, widgets and OLED protection
+Exec=@HOME@/.local/bin/caelestia-touch
+Icon=caelestia-touch
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=Touch Bar;OLED;Caelestia;Profiles;
